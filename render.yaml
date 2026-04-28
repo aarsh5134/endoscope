@@ -1,0 +1,13 @@
+services:
+  - type: web
+    name: endoscope-api
+    runtime: docker
+    plan: starter          # $7/mo — always on, never sleeps (use 'free' to test but it sleeps after 15 min)
+    healthCheckPath: /health
+    envVars:
+      - key: MODEL_WEIGHTS
+        value: /app/best_model.pth
+    disk:
+      name: model-weights
+      mountPath: /app
+      sizeGB: 2            # enough for EfficientNet-B4 weights (~75 MB)
